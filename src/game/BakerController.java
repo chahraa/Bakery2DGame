@@ -33,7 +33,7 @@ public class BakerController implements KeyListener {
             baker.startWalking(WALKING_SPEED*2);
         }
         else if (code == KeyEvent.VK_UP){
-            baker.jump(12);
+            baker.jump(15);
         }
     }
 
