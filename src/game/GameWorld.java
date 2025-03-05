@@ -8,16 +8,17 @@ import java.awt.*;
 
 public class GameWorld extends World{
     private Baker baker = new Baker(this) ;
+    private Enemy enemy = new Enemy(this,-12,6.7f);
 
     public Baker getBaker() {
         return baker;
     }
+    public Enemy getEnemy(){
+        return enemy;
+    }
     public GameWorld(){
 
-
-
         // try to make this into a loop
-
         Shape s1 = new BoxShape(12.5f, 1.3f);
         StaticBody plat1 = new StaticBody(this,s1);
         plat1.setPosition(new Vec2(0,-12f));
@@ -30,13 +31,16 @@ public class GameWorld extends World{
 
         BoxShape s3 = new BoxShape(3.5f,1.2f);
         StaticBody plat3 = new StaticBody(this,s3);
-        plat3.setPosition(new Vec2(6.8f,-3.0f));
+        plat3.setPosition(new Vec2(6.8f,0f));
         plat3.addImage(new BodyImage("data/jump.png",5.5f));
 
+        BoxShape s4 = new BoxShape(7.2f,0.6f);
+        StaticBody plat4 = new StaticBody(this,s4);
+        plat4.addImage(new BodyImage("data/platform.jpg",1.2f));
+        plat4.setPosition(new Vec2(-9,6.5f));
 
-        StaticBody plat4 = new StaticBody(this,s3);
-        plat4.addImage(new BodyImage("data/jump2.png",6f));
-        plat4.setPosition(new Vec2(-3,6.5f));
+
+
 
 
 

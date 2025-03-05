@@ -1,4 +1,8 @@
 package game;
+import city.cs.engine.BodyImage;
+import city.cs.engine.BoxShape;
+import city.cs.engine.PolygonShape;
+import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
 
 import javax.swing.*;
@@ -9,11 +13,10 @@ public class Game {
 
         View view = new View(w,500,500);
 
-        Enemies en1 = new Enemies(w);
-        en1.setPosition(new Vec2(7,-0.6f));
-
         BakerController controller = new BakerController(w.getBaker());
         view.addKeyListener(controller);
+
+        EnemyController c2 = new EnemyController(w.getEnemy(),-12,-3);
 
         view.addMouseListener(new GiveFocus(view));
 
