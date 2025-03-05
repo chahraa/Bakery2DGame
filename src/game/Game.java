@@ -16,9 +16,10 @@ public class Game {
         BakerController controller = new BakerController(w.getBaker());
         view.addKeyListener(controller);
 
-        EnemyController c2 = new EnemyController(w.getEnemy(),-12,-3);
+        EnemyController c2 = new EnemyController(w.getEnemy(),-8,-3);
 
         view.addMouseListener(new GiveFocus(view));
+
 
 
         final JFrame frame = new JFrame("Fight For Coffee");

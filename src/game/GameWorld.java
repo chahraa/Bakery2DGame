@@ -8,7 +8,7 @@ import java.awt.*;
 
 public class GameWorld extends World{
     private Baker baker = new Baker(this) ;
-    private Enemy enemy = new Enemy(this,-12,6.7f);
+    private Enemy enemy = new Enemy(this,-10,6.7f);
 
     public Baker getBaker() {
         return baker;
@@ -38,6 +38,14 @@ public class GameWorld extends World{
         StaticBody plat4 = new StaticBody(this,s4);
         plat4.addImage(new BodyImage("data/platform.jpg",1.2f));
         plat4.setPosition(new Vec2(-9,6.5f));
+
+        BoxShape s5 = new BoxShape(0.9f,0.8f);
+        StaticBody knife = new StaticBody(this,s5);
+        knife.addImage(new BodyImage("data/knife.png",2.5f));
+        knife.setPosition(new Vec2(6.8f,2.2f));
+
+        IngredientSetup spawner = new IngredientSetup(this);
+
 
 
 
