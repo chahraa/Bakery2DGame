@@ -7,11 +7,11 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class IngredientSetup {
-    private World world;
-    private Timer timer;
+    private final World world;
+    private final Timer timer;
 
 
-    private String[] ingredientImages = {
+    private final String[] ingredientImages = {
             "data/banana.png",
             "data/egg.png",
             "data/flour_base.png",
@@ -19,7 +19,7 @@ public class IngredientSetup {
             "data/oats_base.png"
     };
 
-    private Vec2[] positions = {
+    private final Vec2[] positions = {
             new Vec2(-11.2f, 8f),
             new Vec2(-3, -10),
             new Vec2(-6.8f,-3.5f),
@@ -29,7 +29,7 @@ public class IngredientSetup {
     };
 
 
-    private int[] spawnDelays = {1000, 4000, 8000, 12000, 16000, 20000}; // Edit these for different times
+    private final int[] spawnDelays = {1000, 4000, 8000, 12000, 16000, 20000}; // Edit these for different times
 
     public IngredientSetup(World world) {
         this.world = world;
@@ -51,5 +51,6 @@ public class IngredientSetup {
             }, delay);
         }
     }
+
 }
 

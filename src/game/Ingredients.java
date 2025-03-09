@@ -5,19 +5,28 @@ import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
 public class Ingredients extends StaticBody {
-    private static final float SIZE = 1.5f; // Scale for images
+    private static final float SIZE = 1.5f;
+    private final String imagePath; // Scale for images
 
     public Ingredients(World world, String imagePath, float x, float y) {
         super(world);
 
-        // Define a simple shape (small box)
-        Shape shape = new BoxShape(1.0f, 1.0f);
+
+        Shape shape = new CircleShape(1.0f);
         new SolidFixture(this, shape);
+        this.imagePath = imagePath;
 
-        // Add image to represent the ingredient
+
         addImage(new BodyImage(imagePath, SIZE));
+        setAlwaysOutline(true);
 
-        // Set its fixed position
         setPosition(new Vec2(x, y));
+
+
     }
+
+    public String getImagePath() {
+        return this.imagePath;
+    }
+
 }
