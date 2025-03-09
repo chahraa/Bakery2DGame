@@ -17,7 +17,6 @@ public class Shoot extends Walker {
         // Add an image for the enemy (optional, you can replace with your own)
         addImage(image);
         this.setPosition(new Vec2(-10,-1));
-        this.setAlwaysOutline(true);
 
         // Set up a timer for movement
         Timer timer = new Timer();
