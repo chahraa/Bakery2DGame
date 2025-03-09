@@ -46,7 +46,7 @@ public class BakerController implements KeyListener {
                 break;
 
             case KeyEvent.VK_DOWN:
-                baker.setLinearVelocity(baker.getLinearVelocity().mul(0.5f));
+                baker.setLinearVelocity(baker.getLinearVelocity().mul(1.5f));
                 break;
         }
     }
@@ -87,5 +87,9 @@ public class BakerController implements KeyListener {
         } else {
             baker.addImage(leftImage);
         }
+    }
+
+    public void decreaseHealth(int amount) {
+
     }
 }

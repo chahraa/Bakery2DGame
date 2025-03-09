@@ -11,16 +11,17 @@ public class Ingredients extends StaticBody {
     public Ingredients(World world, String imagePath, float x, float y) {
         super(world);
 
+        this.imagePath = imagePath;
+
 
         Shape shape = new CircleShape(1.0f);
         new SolidFixture(this, shape);
-        this.imagePath = imagePath;
-
 
         addImage(new BodyImage(imagePath, SIZE));
         setAlwaysOutline(true);
 
         setPosition(new Vec2(x, y));
+
 
 
     }

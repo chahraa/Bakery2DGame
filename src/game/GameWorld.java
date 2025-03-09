@@ -6,16 +6,18 @@ public class GameWorld extends World {
     private final Baker baker;
     private final Enemy enemy;
     private final CollisionsControl collisionsControl;
+    private final Shoot shootEnemy;  // R
+
 
     public GameWorld() {
         this.baker = new Baker(this);
         this.enemy = new Enemy(this, -10, 6.7f);
         this.collisionsControl = new CollisionsControl(baker);
-
-        baker.addCollisionListener(collisionsControl);
-
+        this.shootEnemy = new Shoot(this);
 
         createPlatforms();
+
+        baker.addCollisionListener(collisionsControl);
 
         IngredientSetup spawner = new IngredientSetup(this);
     }
@@ -42,6 +44,8 @@ public class GameWorld extends World {
         StaticBody knife = new StaticBody(this, knifeShape);
         knife.addImage(new BodyImage("data/knife.png", 2.5f));
         knife.setPosition(new Vec2(6.8f, 2.2f));
+        knife.setName("Knife");
+
     }
 
     public Baker getBaker() {

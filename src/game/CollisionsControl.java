@@ -45,7 +45,7 @@ public class CollisionsControl implements CollisionListener {
 
 
             if (currentRecipe.complete(collectedIngredients)) {
-                JOptionPane.showMessageDialog(null, "Recipe completed! The Banana Bread is ready!");
+                JOptionPane.showMessageDialog(null, "Yay! You just Completed a Recipe, The Banana Bread is ready!");
                 collectedIngredients.clear(); // Reset for next recipe
                 for (String image : ingredientImages) {
                     ingredientProgress.put(image, 0);
@@ -60,9 +60,20 @@ public class CollisionsControl implements CollisionListener {
             System.exit(0);
 
         }
+        else if (e.getOtherBody() instanceof Shoot) {
+            JOptionPane.showMessageDialog(null, "Game Over! The baker was hit by a shot!");
+            System.exit(0);
+        }
+        else if (e.getOtherBody().getName() != null && e.getOtherBody().getName().equals("Knife")) {
+            System.out.println("Player hit by knife!");
+            baker.decreaseHealth(1); // Decrease player's health (removes 1 heart)
+        }
+
+
 
     }
     public Map<String, Integer> getIngredientProgress() {
         return ingredientProgress;
     }
+
 }
