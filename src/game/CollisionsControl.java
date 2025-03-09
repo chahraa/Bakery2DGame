@@ -61,7 +61,7 @@ public class CollisionsControl implements CollisionListener {
 
         }
         else if (e.getOtherBody() instanceof Shoot) {
-            JOptionPane.showMessageDialog(null, "Game Over! The baker was hit by a shot!");
+            JOptionPane.showMessageDialog(null, "Game Over! The baker was hit by a cheese shot!");
             System.exit(0);
         }
         else if (e.getOtherBody().getName() != null && e.getOtherBody().getName().equals("Knife")) {

@@ -5,7 +5,7 @@ import java.awt.event.MouseListener;
 
 public class GiveFocus implements MouseListener {
 
-    private View view;
+    private final View view;
 
     public GiveFocus(View v){
         this.view = v;

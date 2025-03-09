@@ -4,10 +4,10 @@ import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
 public class EnemyController implements StepListener {
-    private Enemy enemy;
-    private float leftBoundary, rightBoundary;
-    private float speed = 2.0f; // Movement speed
-    private int direction = 1; // 1 = Right, -1 = Left
+    private final Enemy enemy;
+    private final float leftBoundary, rightBoundary;
+    private final float speed = 2.0f; // Movement speed
+    private  int direction = 1; // 1 = Right, -1 = Left
 
     public EnemyController(Enemy enemy, float leftBoundary, float rightBoundary) {
         this.enemy = enemy;

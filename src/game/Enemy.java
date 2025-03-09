@@ -14,7 +14,7 @@ public class Enemy extends Walker {
         addImage(image);
         setPosition(new Vec2(x,y));
 
-        // setup of it walking in the ground is necessary
+
     }
 
 
