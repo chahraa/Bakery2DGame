@@ -11,8 +11,8 @@ public class BakerController implements KeyListener {
     private final Baker baker;
     private boolean isRunning = false; // control of the baker when using Shift
     private boolean isFacingRight = true; // Control of the baker to flip when he turns left and right
-    private final BodyImage right = new BodyImage("data/baker2.png", 4.9f);
-    private final BodyImage left = new BodyImage("data/baker2flipped.png", 4.9f);
+    private final BodyImage right = new BodyImage("data/baker2.png", 5.9f);
+    private final BodyImage left = new BodyImage("data/baker2flipped.png", 5.9f);
     // both images of baker when switching between left and right
     public BakerController(Baker b) {
         this.baker = b;
@@ -57,13 +57,13 @@ public class BakerController implements KeyListener {
                 isRunning = false;
                 break;
                 // control of switch between left and right
-            case KeyEvent.VK_LEFT:
+            case KeyEvent.VK_LEFT :
             case KeyEvent.VK_RIGHT:
                 baker.stopWalking();
                 break;
         }
     }
-    // a method to cintrol the speed of tha baker when he walks and runs
+    // a method to control the speed of tha baker when he walks and runs
     private void moveBaker(int direction) {
         float speed = isRunning ? RUNNING_SPEED : WALKING_SPEED;
         baker.startWalking(direction * speed);

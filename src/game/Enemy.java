@@ -13,8 +13,6 @@ public class Enemy extends Walker {
         super(world, shape);
         addImage(image);
         setPosition(new Vec2(x,y));
-
-
     }
 
 
