@@ -3,14 +3,15 @@ import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
 // a game world that extends the world class
-public class GameWorld extends World {
+public class Level1 extends Gamelevels {
     private final Baker baker; // baker object
     private final Enemy enemy; // enemy object
     private final CollisionsControl collisionsControl;
     private final Shoot shootEnemy;
 
     // constructor
-    public GameWorld() {
+    public Level1(Game game) {
+        super(game);
         this.baker = new Baker(this); // add a baker to the world
         this.enemy = new Enemy(this, -10, 6.7f); // add mad carrot
         this.collisionsControl = new CollisionsControl(baker); // add collision listener of baker

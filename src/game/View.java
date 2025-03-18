@@ -10,7 +10,7 @@ public class View extends UserView {
     private final CollisionsControl collisionsControl;
 
     // constructor
-    public View(GameWorld world, int width, int height, CollisionsControl collisionsControl) {
+    public View(Level1 world, int width, int height, CollisionsControl collisionsControl) {
         super(world, width, height);
         background = new ImageIcon("data/background.jpg").getImage();
         this.collisionsControl = collisionsControl;

@@ -5,7 +5,7 @@ import javax.swing.*;
 public class Game {
     public Game(){
         // world created
-        GameWorld w = new GameWorld();
+        Level1 w = new Level1(this);
         // add collision control to the world
         CollisionsControl collisionsControl = w.getCollisionsControl();
         // add a view to the world
