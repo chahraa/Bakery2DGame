@@ -28,4 +28,8 @@ public class Game {
         // start the world
         w.start();
     }
+
+    public void nextl(){
+
+    }
 }

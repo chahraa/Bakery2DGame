@@ -16,9 +16,12 @@ once all items collected , the game is won
 * */
 
 import game.Game;
+import game.firstwindow;
+
+import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        new Game();
+        SwingUtilities.invokeLater(() -> new firstwindow());
     }
 }
