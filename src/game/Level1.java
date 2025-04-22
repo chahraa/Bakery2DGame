@@ -14,11 +14,11 @@ public class Level1 extends Gamelevels {
         super(game);
         this.baker = new Baker(this); // add a baker to the world
         this.enemy = new Enemy(this, -10, 6.7f); // add mad carrot
-        this.collisionsControl = new CollisionsControl(baker); // add collision listener of baker
+        this.collisionsControl = new CollisionsControl(baker,1); // add collision listener of baker
         this.shootEnemy = new Shoot(this); // add cheese enemy
         createPlatforms(); // populate the world with platforms
         baker.addCollisionListener(collisionsControl); // add a collision listen to baker
-        IngredientSetup distribute = new IngredientSetup(this); // put ingredients in random positions in the world
+        IngredientSetup distribute = new IngredientSetup(this,1); // put ingredients in random positions in the world
     }
 
     // create all platforms of the game
@@ -58,6 +58,10 @@ public class Level1 extends Gamelevels {
     // get the collision control object
     public CollisionsControl getCollisionsControl() {
         return collisionsControl;
+    }
+
+    public boolean isCompleted() {
+        return collisionsControl.isRecipeComplete();
     }
 }
 
