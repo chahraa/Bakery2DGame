@@ -3,6 +3,8 @@ package game;
 
 import city.cs.engine.CollisionEvent;
 import city.cs.engine.CollisionListener;
+import org.jbox2d.common.Vec2;
+
 import javax.swing.*;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -55,14 +57,26 @@ public class CollisionsControl implements CollisionListener {
             JOptionPane.showMessageDialog(null, "You got crushed by a bouncing enemy! Their timing is deadly!");
             System.exit(0);
         }
-        else if (e.getOtherBody() instanceof Shoot) {
-            JOptionPane.showMessageDialog(null, "Game Over! Cheese does not go in this recipe!");
-            System.exit(0);
+        else if (e.getReportingBody() instanceof Baker && e.getOtherBody() instanceof Shoot) {
+            Vec2 shootPos = e.getOtherBody().getPosition();
+            Vec2 playerPos = e.getReportingBody().getPosition();
+            float distance = shootPos.sub(playerPos).length();
+
+            if (distance < 1.5f) { // Only register if close enough
+                JOptionPane.showMessageDialog(null, "Game Over! Cheese does not go in this recipe!");
+                System.exit(0);
+            }
         }
+
         else if (e.getOtherBody() instanceof JumpingEnemy) {
             JOptionPane.showMessageDialog(null, "Game Over! A jumping enemy stomped right onto you!");
             System.exit(0);
         }
+        else if (e.getOtherBody() instanceof Projectile) {
+            JOptionPane.showMessageDialog(null, "Game Over! You were hit by a projectile!");
+            System.exit(0);
+        }
+
         else if (e.getOtherBody() instanceof FlyingEnemy) {
             JOptionPane.showMessageDialog(null, "Game Over! A flying enemy knocked you out of the sky!");
             System.exit(0);
