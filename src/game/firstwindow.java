@@ -4,11 +4,11 @@ import javax.swing.*;
 import java.awt.*;
 
 
-public class firstwindow extends JFrame {
+public class Firstwindow extends JFrame {
     private JTextField username;
     private JPasswordField password;
 
-    public firstwindow() {
+    public Firstwindow() {
         setTitle("Login to Start Game");
         setSize(600, 200);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -59,7 +59,7 @@ public class firstwindow extends JFrame {
 
             if (!user.isEmpty() && pass.length > 0) {
                 dispose();
-                new Game(); // launch the game window
+                new Menu(); // launch the menu once log in successful
             } else {
                 JOptionPane.showMessageDialog(this, "Please enter both username and password");
             }
