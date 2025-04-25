@@ -2,6 +2,7 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 import javax.swing.*;
+import java.awt.geom.Arc2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,14 +16,17 @@ public class Baker extends Walker {
     private List<StaticBody> hearts; // The lives of the baker are stored in an array list in order to keep track of them
     private int health; // the number of these lives as well
 
-    public Baker(World world) {
+    public Baker(World world, float posx, float posy,int level ) {
         super(world, shape);
         addImage(image);
         health = 3;
+        setPosition(new Vec2(posx, posy));
         // List to store heart images
         hearts = new ArrayList<>();
-        // Create hearts and add to world
-        createHearts(world);
+        if(level==1) {
+            // Create hearts and add to world
+            createHearts(world);
+        }
 
     }
 

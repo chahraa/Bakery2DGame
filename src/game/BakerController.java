@@ -1,5 +1,7 @@
 package game;
 import city.cs.engine.BodyImage;
+import org.jbox2d.common.Vec2;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -39,11 +41,12 @@ public class BakerController implements KeyListener {
                 break;
                 // space button to jump
             case KeyEvent.VK_SPACE:
-                    baker.jump(JUMP);
+                performJump();
                 break;
                 // down button to go down
             case KeyEvent.VK_DOWN:
-                baker.setLinearVelocity(baker.getLinearVelocity().mul(1.5f));
+                Vec2 velocity = baker.getLinearVelocity();
+                baker.setLinearVelocity(new Vec2(velocity.x, -15f)); // strong fast fall down
                 break;
         }
     }
@@ -83,5 +86,15 @@ public class BakerController implements KeyListener {
             baker.addImage(left);
         }
     }
+    
+    private void performJump() {
+        Vec2 currentVelocity = baker.getLinearVelocity();
+        float boost = isRunning ? 2f : 0f;
+        baker.setLinearVelocity(new Vec2(currentVelocity.x, JUMP + boost));
+    }
+
+
+
+
 
 }
