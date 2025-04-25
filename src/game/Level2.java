@@ -13,11 +13,11 @@ public class Level2 extends Gamelevels {
 
     public Level2(Game game) {
         super(game);
-        this.baker = new Baker(this,-8,-8);
+        this.baker = new Baker(this,-8,-8,2);
         this.enemy1 = new Enemy(this, 15, -11,2);
-        this.enemy2 = new BouncingEnemy(this, 6, -1);
-        this.flyingEnemy = new FlyingEnemy(this, 9, 10);
-        this.collisionsControl = new CollisionsControl(baker, 2);
+        this.enemy2 = new BouncingEnemy(this, 10, 3);
+        this.flyingEnemy = new FlyingEnemy(this, 4, 12);
+        this.collisionsControl = new CollisionsControl(baker, 2,game);
         createPlatforms();
         baker.addCollisionListener(collisionsControl);
         new IngredientSetup(this, 2);
@@ -28,10 +28,10 @@ public class Level2 extends Gamelevels {
         Object[][] platforms1 = {
                 {new Vec2(-5, -12f), 15.5f, 1.3f, "data/platform.jpg", 2.5f},
                 {new Vec2(20, -12f), 6.9f, 0.6f, "data/platform.jpg", 1.2f},
-                {new Vec2(-16, -8f), 4.5f, 0.6f, "data/jump.png", 1.2f},
-                {new Vec2(-16, -2f), 4.5f, 0.6f, "data/jump.png", 1.2f},
-                {new Vec2(-16, 5f), 4.5f, 0.6f, "data/jump.png", 1.2f},
-                {new Vec2(-16, 10f), 4.5f, 0.6f, "data/jump.png", 1.2f},
+                {new Vec2(-15.5f, -8f), 4.5f, 0.6f, "data/jump.png", 1.2f},
+                {new Vec2(-15.5f, -2f), 4.5f, 0.6f, "data/jump.png", 1.2f},
+                {new Vec2(-15.5f, 5f), 4.5f, 0.6f, "data/jump.png", 1.2f},
+                {new Vec2(-15.5f, 10f), 4.5f, 0.6f, "data/jump.png", 1.2f},
         };
 
         // add them in a simple way
@@ -49,6 +49,20 @@ public class Level2 extends Gamelevels {
         tiltedPlatform.rotateDegrees(15);
         tiltedPlatform.addImage(new BodyImage("data/jump.png", 1.2f));
         tiltedPlatform.setAlwaysOutline(true);
+
+        // Create a small rotating platform
+        StaticBody rotatingPlatform = new StaticBody(this, new BoxShape(1.5f, 0.4f));
+        rotatingPlatform.setPosition(new Vec2(-2, 2.8f));
+        rotatingPlatform.setAlwaysOutline(true);
+
+        BodyImage rotatingImage = new BodyImage("data/jump.png", 6.2f);
+        AttachedImage attached = rotatingPlatform.addImage(rotatingImage);
+
+        new javax.swing.Timer(1000, e -> {
+            if (rotatingPlatform.getWorld() != null) {
+                attached.setRotation(attached.getRotation() + 1.4f); // rotate 5° every 20ms → full circle in ~1.5s
+            }
+        }).start();
     }
 
     public Baker getBaker() { return baker; }

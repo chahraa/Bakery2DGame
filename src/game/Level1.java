@@ -2,23 +2,26 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
+import javax.swing.*;
+
 // a game world that extends the world class
 public class Level1 extends Gamelevels {
     private final Baker baker; // baker object
     private final Enemy enemy; // enemy object
     private final CollisionsControl collisionsControl;
-    private final Shoot shootEnemy;
+//    private final Shoot shootEnemy;
 
     // constructor
     public Level1(Game game) {
         super(game);
-        this.baker = new Baker(this); // add a baker to the world
-        this.enemy = new Enemy(this, -10, 6.7f); // add mad carrot
-        this.collisionsControl = new CollisionsControl(baker,1); // add collision listener of baker
-        this.shootEnemy = new Shoot(this); // add cheese enemy
+        this.baker = new Baker(this,-2,-1,1); // add a baker to the world
+        this.enemy = new Enemy(this, -10, 6.7f,1); // add mad carrot
+        this.collisionsControl = new CollisionsControl(baker,1,game); // add collision listener of baker
+//        this.shootEnemy = new Shoot(this); // add cheese enemy
         createPlatforms(); // populate the world with platforms
         baker.addCollisionListener(collisionsControl); // add a collision listen to baker
-        IngredientSetup distribute = new IngredientSetup(this,1); // put ingredients in random positions in the world
+        IngredientSetup distribute = new IngredientSetup(this,1);
+    // put ingredients in random positions in the world
     }
 
     // create all platforms of the game
@@ -43,6 +46,9 @@ public class Level1 extends Gamelevels {
         knife.addImage(new BodyImage("data/knife.png", 2.5f));
         knife.setPosition(new Vec2(6.8f, 2.2f));
         knife.setName("Knife");
+
+
+
     }
 
     // get the baker from the class

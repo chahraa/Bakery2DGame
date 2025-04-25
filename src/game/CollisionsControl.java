@@ -18,13 +18,15 @@ public class CollisionsControl implements CollisionListener {
     private final Set<String> collectedIngredients;
     private boolean recipeComplete = false;
     private final int level;
+    private final Game game;
 
-    public CollisionsControl(Baker baker, int level) {
+    public CollisionsControl(Baker baker, int level,Game game) {
         this.baker = baker;
         this.level = level;
         this.currentRecipe = new Recipe(level);
         this.ingredients = new HashMap<>();
         this.collectedIngredients = new HashSet<>();
+        this.game =game;
     }
 
     public void collide(CollisionEvent e) {
@@ -51,21 +53,15 @@ public class CollisionsControl implements CollisionListener {
         }
         else if (e.getOtherBody() instanceof Enemy) {
             JOptionPane.showMessageDialog(null, "Game Over! The baker has been defeated by mad carrot!");
-            System.exit(0);
+            game.restartLevel();
         }
         else if (e.getOtherBody() instanceof BouncingEnemy) {
             JOptionPane.showMessageDialog(null, "You got crushed by a bouncing enemy! Their timing is deadly!");
-            System.exit(0);
+            game.restartLevel();
         }
-        else if (e.getReportingBody() instanceof Baker && e.getOtherBody() instanceof Shoot) {
-            Vec2 shootPos = e.getOtherBody().getPosition();
-            Vec2 playerPos = e.getReportingBody().getPosition();
-            float distance = shootPos.sub(playerPos).length();
-
-            if (distance < 1.5f) { // Only register if close enough
-                JOptionPane.showMessageDialog(null, "Game Over! Cheese does not go in this recipe!");
-                System.exit(0);
-            }
+        else if (e.getOtherBody() instanceof Shoot) {
+            JOptionPane.showMessageDialog(null, "Game Over! Cheese does not go in this recipe!");
+            game.restartLevel();
         }
 
         else if (e.getOtherBody() instanceof JumpingEnemy) {
@@ -74,20 +70,23 @@ public class CollisionsControl implements CollisionListener {
         }
         else if (e.getOtherBody() instanceof Projectile) {
             JOptionPane.showMessageDialog(null, "Game Over! You were hit by a projectile!");
-            System.exit(0);
+            game.restartLevel();
         }
 
         else if (e.getOtherBody() instanceof FlyingEnemy) {
             JOptionPane.showMessageDialog(null, "Game Over! A flying enemy knocked you out of the sky!");
-            System.exit(0);
+            game.restartLevel();
         }
         else if (e.getOtherBody() instanceof TrackingEnemy) {
             JOptionPane.showMessageDialog(null, "Tracked and caught! That enemy never let up!");
-            System.exit(0);
+            game.restartLevel();
         }
         else if (e.getOtherBody().getName() != null && e.getOtherBody().getName().equals("Knife")) {
             System.out.println("Player hit by knife!");
             baker.decreaseHealth(1);
+        }
+        else if(e.getOtherBody().getName() != null && e.getOtherBody().getName().equals("jumper")) {
+            baker.jump(22);
         }
     }
 
