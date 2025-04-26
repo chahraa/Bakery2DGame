@@ -4,34 +4,38 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
+import javax.swing.*;
+
 public class Level2 extends Gamelevels {
     private final Baker baker;
     private final Enemy enemy1;
     private final BouncingEnemy enemy2;
-    private final FlyingEnemy flyingEnemy;
     private final CollisionsControl collisionsControl;
+    private final Shoot fly;
+
 
     public Level2(Game game) {
         super(game);
         this.baker = new Baker(this,-8,-8,2);
-        this.enemy1 = new Enemy(this, 15, -11,2);
+        this.enemy1 = new Enemy(this, 15, -11,2,"data/dragon.png",6.5f);
         this.enemy2 = new BouncingEnemy(this, 10, 3);
-        this.flyingEnemy = new FlyingEnemy(this, 4, 12);
         this.collisionsControl = new CollisionsControl(baker, 2,game);
         createPlatforms();
         baker.addCollisionListener(collisionsControl);
-        new IngredientSetup(this, 2);
+        IngredientSetup distribute = new IngredientSetup(this,2);
+        this.fly = new Shoot(this);
     }
 
     private void createPlatforms() {
         // create all regular platforms
         Object[][] platforms1 = {
                 {new Vec2(-5, -12f), 15.5f, 1.3f, "data/platform.jpg", 2.5f},
-                {new Vec2(20, -12f), 6.9f, 0.6f, "data/platform.jpg", 1.2f},
-                {new Vec2(-15.5f, -8f), 4.5f, 0.6f, "data/jump.png", 1.2f},
-                {new Vec2(-15.5f, -2f), 4.5f, 0.6f, "data/jump.png", 1.2f},
-                {new Vec2(-15.5f, 5f), 4.5f, 0.6f, "data/jump.png", 1.2f},
-                {new Vec2(-15.5f, 10f), 4.5f, 0.6f, "data/jump.png", 1.2f},
+                {new Vec2(20, -12f), 5.9f, 0.6f, "data/platform.jpg", 1.2f},
+                {new Vec2(-15.5f, -8f), 4.5f, 0.6f, "data/jump3.png", 2.8f},
+                {new Vec2(-15.5f, -2f), 4.5f, 0.6f, "data/jump3.png", 2.8f},
+                {new Vec2(-15.5f, 5f), 4.5f, 0.6f, "data/jump3.png", 2.8f},
+                {new Vec2(-20.2f,0),30f,0.1f,"data/platform.jpg",0.1f},
+                {new Vec2(20.2f,0),30f,0.1f,"data/platform.jpg",0.1f},
         };
 
         // add them in a simple way
@@ -40,29 +44,23 @@ public class Level2 extends Gamelevels {
             StaticBody platform = new StaticBody(this, shape);
             platform.setPosition((Vec2) p[0]);
             platform.addImage(new BodyImage((String) p[3], (float) p[4]));
-            platform.setAlwaysOutline(true);
+            if(p[1].equals(30f)){
+                platform.rotateDegrees(90);
+
+            }
         }
 
-        BoxShape shape = new BoxShape(12.5f, 0.6f);
-        StaticBody tiltedPlatform = new StaticBody(this, shape);
-        tiltedPlatform.setPosition(new Vec2(10, -2));
-        tiltedPlatform.rotateDegrees(15);
-        tiltedPlatform.addImage(new BodyImage("data/jump.png", 1.2f));
-        tiltedPlatform.setAlwaysOutline(true);
+        BoxShape shape = new BoxShape(9.5f, 0.6f);
+        BoxShape s2 = new BoxShape(6.5f, 0.6f);
+        StaticBody tilPlatform = new StaticBody(this, shape);
+        StaticBody p2 = new StaticBody(this, s2);
+        tilPlatform.setPosition(new Vec2(10, -2));
+        p2.setPosition(new Vec2(-2, 10));
+        tilPlatform.rotateDegrees(15);
+        p2.rotateDegrees(-15);
+        tilPlatform.addImage(new BodyImage("data/platform.jpg", 1.5f));
+        p2.addImage(new BodyImage("data/platform.jpg", 1.3f));
 
-        // Create a small rotating platform
-        StaticBody rotatingPlatform = new StaticBody(this, new BoxShape(1.5f, 0.4f));
-        rotatingPlatform.setPosition(new Vec2(-2, 2.8f));
-        rotatingPlatform.setAlwaysOutline(true);
-
-        BodyImage rotatingImage = new BodyImage("data/jump.png", 6.2f);
-        AttachedImage attached = rotatingPlatform.addImage(rotatingImage);
-
-        new javax.swing.Timer(1000, e -> {
-            if (rotatingPlatform.getWorld() != null) {
-                attached.setRotation(attached.getRotation() + 1.4f); // rotate 5° every 20ms → full circle in ~1.5s
-            }
-        }).start();
     }
 
     public Baker getBaker() { return baker; }
