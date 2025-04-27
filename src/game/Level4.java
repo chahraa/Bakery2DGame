@@ -1,4 +1,4 @@
-// --- Level4.java ---
+
 package game;
 
 import city.cs.engine.*;
@@ -10,33 +10,41 @@ import java.awt.event.ActionEvent;
 import java.util.Random;
 
 
+/**
+ * The Level4 class represents the fourth level of the bakery game (Cannelle / Final Boss).
+ */
 public class Level4 extends Gamelevels {
     private final Baker baker;
     private final Enemy enemy1;
     private final TrackingEnemy trackingEnemy;
-    private final BouncingEnemy b1,b2;
+    private final BouncingEnemy b1;
     private final CollisionsControl collisionsControl;
-    private final Shoot shootEnemy1;
     private Timer fireRainTimer;
     private final Random random = new Random();
     IngredientSetup distribute = new IngredientSetup(this,4);
 
+    /**
+     * Creates and populates Level 4 with baker, multiple enemies, falling projectiles, and complex platforms.
+     *
+     * @param game The main Game instance.
+     */
     public Level4(Game game) {
         super(game);
         this.baker = new Baker(this,-12,-1,4);
         this.enemy1 = new Enemy(this, -30, 6,4,"data/mushroom.png",3);
         this.trackingEnemy = new TrackingEnemy(this, baker, 0, -4);
         this.b1 = new BouncingEnemy(this, -10, 15);
-        this.b2 = new BouncingEnemy(this, -6, 2);
         this.collisionsControl = new CollisionsControl(baker, 4,game);
-        this.shootEnemy1 = new Shoot(this);
         createPlatforms();
-        startFireRain();
+        Rain();
         baker.addCollisionListener(collisionsControl);
         new IngredientSetup(this, 4);
 
     }
 
+    /**
+     * Creates multiple static platforms and challenging obstacles for Level 4.
+     */
     private void createPlatforms() {
         Object[][] platforms = {
                 {new Vec2(0, -15.9f), 25.5f, 2.5f, "data/platform.jpg", 3.5f},
@@ -64,22 +72,25 @@ public class Level4 extends Gamelevels {
         }
 
     }
-    private void startFireRain() {
+    /**
+     * Starts the fire rain attack where firebugs randomly spawn and fall from the sky.
+     */
+    private void Rain() {
         fireRainTimer = new Timer(1000, new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                DynamicBody fireball = new DynamicBody(Level4.this, new CircleShape(0.6f));
-                fireball.setPosition(new Vec2(random.nextFloat() * 30 - 15, 16));
-                fireball.setGravityScale(5);
-                fireball.addImage(new BodyImage("data/fall.png", 1.5f));
+                DynamicBody rain = new DynamicBody(Level4.this, new CircleShape(0.6f));
+                rain.setPosition(new Vec2(random.nextFloat() * 30 - 15, 16));
+                rain.setGravityScale(5);
+                rain.addImage(new BodyImage("data/fall.png", 1.5f));
 
 
                 // Check periodically if fireball hit ground
                 Timer destroyTimer = new Timer(50, new AbstractAction() {
                     @Override
                     public void actionPerformed(ActionEvent ev) {
-                        if (fireball.getPosition().y < -12.5f) {
-                            fireball.destroy();
+                        if (rain.getPosition().y < -12.5f) {
+                            rain.destroy();
                             ((Timer) ev.getSource()).stop();
                         }
                     }

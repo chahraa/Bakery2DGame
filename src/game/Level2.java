@@ -1,11 +1,13 @@
-// --- Level2.java ---
+
 package game;
 
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
-
 import javax.swing.*;
 
+/**
+ * The Level2 class represents the second level of the bakery game (Chocolate Chip Cookies).
+ */
 public class Level2 extends Gamelevels {
     private final Baker baker;
     private final Enemy enemy1;
@@ -13,7 +15,11 @@ public class Level2 extends Gamelevels {
     private final CollisionsControl collisionsControl;
     private final Shoot fly;
 
-
+    /**
+     * Creates and populates Level 2 with the baker, enemies, ingredients, and platforms.
+     *
+     * @param game The main Game instance.
+     */
     public Level2(Game game) {
         super(game);
         this.baker = new Baker(this,-8,-8,2);
@@ -24,8 +30,12 @@ public class Level2 extends Gamelevels {
         baker.addCollisionListener(collisionsControl);
         IngredientSetup distribute = new IngredientSetup(this,2);
         this.fly = new Shoot(this);
+
     }
 
+    /**
+     * Creates platforms including rotating and tilted platforms for Level 2.
+     */
     private void createPlatforms() {
         // create all regular platforms
         Object[][] platforms1 = {
@@ -33,7 +43,6 @@ public class Level2 extends Gamelevels {
                 {new Vec2(20, -12f), 5.9f, 0.6f, "data/platform.jpg", 1.2f},
                 {new Vec2(-15.5f, -8f), 4.5f, 0.6f, "data/jump3.png", 2.8f},
                 {new Vec2(-15.5f, -2f), 4.5f, 0.6f, "data/jump3.png", 2.8f},
-                {new Vec2(-15.5f, 5f), 4.5f, 0.6f, "data/jump3.png", 2.8f},
                 {new Vec2(-20.2f,0),30f,0.1f,"data/platform.jpg",0.1f},
                 {new Vec2(20.2f,0),30f,0.1f,"data/platform.jpg",0.1f},
         };
@@ -61,11 +70,23 @@ public class Level2 extends Gamelevels {
         tilPlatform.addImage(new BodyImage("data/platform.jpg", 1.5f));
         p2.addImage(new BodyImage("data/platform.jpg", 1.3f));
 
+        // Create a small rotating platform
+        StaticBody rotatingPlatform = new StaticBody(this, new BoxShape(3.5f, 0.6f));
+        rotatingPlatform.setPosition(new Vec2(-15.5f, 5f));
+
+        BodyImage rotatingImage = new BodyImage("data/jump3.png", 2.8f);
+        AttachedImage attached = rotatingPlatform.addImage(rotatingImage);
+
+        new javax.swing.Timer(1000, e -> {
+            if (rotatingPlatform.getWorld() != null) {
+                attached.setRotation(attached.getRotation() + 1.4f); // rotate 5° every 20ms → full circle in ~1.5s
+            }
+        }).start();
+
     }
 
     public Baker getBaker() { return baker; }
     public Enemy getEnemy() { return enemy1; }
-    public BouncingEnemy getEnemy2(){return enemy2;}
     public CollisionsControl getCollisionsControl() { return collisionsControl; }
     public boolean isCompleted() { return collisionsControl.isRecipeComplete(); }
 }

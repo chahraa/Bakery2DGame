@@ -1,4 +1,4 @@
-// --- Level3.java ---
+
 package game;
 
 import city.cs.engine.*;
@@ -6,6 +6,9 @@ import org.jbox2d.common.Vec2;
 
 import javax.swing.*;
 
+/**
+ * The Level3 class represents the third level of the bakery game (Blueberry Muffin).
+ */
 public class Level3 extends Gamelevels {
     private final Baker baker;
     private final JumpingEnemy jumper1;
@@ -13,6 +16,11 @@ public class Level3 extends Gamelevels {
     private final FlyingEnemy flyingEnemy1;
     private final CollisionsControl collisionsControl;
 
+    /**
+     * Creates and populates Level 3 with baker, multiple enemies, and platforms.
+     *
+     * @param game The main Game instance.
+     */
     public Level3(Game game) {
         super(game);
         createPlatforms();
@@ -27,7 +35,7 @@ public class Level3 extends Gamelevels {
         new IngredientSetup(this, 3);
         new javax.swing.Timer(2000, event -> { // fires every 2 seconds
             Projectile p = new Projectile(this);// create new projectile
-            p.fire(new Vec2(-20, 12.5f), new Vec2(12, 0.1f)); // fire it
+            p.fire(new Vec2(-20, 13.9f), new Vec2(12, 0.1f)); // fire it
             // Destroy when it leaves screen
             new javax.swing.Timer(10, destroyEvent -> {
                 if (p.getPosition().x > 19) {
@@ -39,6 +47,10 @@ public class Level3 extends Gamelevels {
 
     }
 
+
+    /**
+     * Creates static platforms and stair structures on the bottom left for Level 3.
+     */
     private void createPlatforms() {
         Object[][] platforms = {
                 {new Vec2(0, -16.9f), 25.5f, 2.5f, "data/platform.jpg", 3.5f},
@@ -77,23 +89,9 @@ public class Level3 extends Gamelevels {
 
         StaticBody jumper = new StaticBody(this, new BoxShape(1.2f, 1.1f));
         jumper.setPosition(new Vec2(17, -12.6f));
-        jumper.addImage(new BodyImage("data/platform.jpg", 0.1f));
+        jumper.addImage(new BodyImage("data/jumper.png", 3.5f));
         jumper.setName("jumper");
 
-
-        // Create a small rotating platform
-        StaticBody rotatingPlatform = new StaticBody(this, new BoxShape(1.5f, 0.4f));
-        rotatingPlatform.setPosition(new Vec2(-2, 2.8f));
-        rotatingPlatform.setAlwaysOutline(true);
-
-        BodyImage rotatingImage = new BodyImage("data/jump.png", 6.2f);
-        AttachedImage attached = rotatingPlatform.addImage(rotatingImage);
-
-        new javax.swing.Timer(1000, e -> {
-            if (rotatingPlatform.getWorld() != null) {
-                attached.setRotation(attached.getRotation() + 1.4f); // rotate 5° every 20ms → full circle in ~1.5s
-            }
-        }).start();
 
 
     }

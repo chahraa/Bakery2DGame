@@ -1,3 +1,4 @@
+
 package game;
 
 import city.cs.engine.*;
@@ -6,17 +7,25 @@ import java.util.Timer;
 
 
 
+/**
+ * The Shoot class represents a horizontally moving flying enemy
+ */
 public class Shoot extends Walker {
-    private static final float MOVE_SPEED = 2.5f;  // Speed of the enemy's movement
+    private static final float MOVE_SPEED = 4.5f;  // Speed of the enemy's movement
     private boolean movingRight = true;
-    private static final Shape s = new BoxShape(0.9f,0.5f);
-    private static final BodyImage image = new BodyImage("data/cheese.png", 1.5f);// Direction of movement (right to left or left to right)
+    private static final Shape s = new BoxShape(0.6f,0.4f);
+    private static final BodyImage image = new BodyImage("data/flying.png", 4.5f);// Direction of movement (right to left or left to right)
 
+    /**
+     * Constructs a Shoot enemy that automatically moves back and forth.
+     *
+     * @param world The game world.
+     */
     public Shoot(World world) {
-        super(world,s);// Size of the enemy
-        // Add an image for the enemy (optional, you can replace with your own)
+        super(world,s);
+
         addImage(image);
-        this.setPosition(new Vec2(-10,-1));
+        this.setPosition(new Vec2(-5,5.5f));
 
         // Set up a timer for movement
         Timer timer = new Timer();
@@ -25,10 +34,12 @@ public class Shoot extends Walker {
             public void run() {
                 move();
             }
-        }, 0, 50);  // Move every 50ms (adjust for speed)
+        }, 0, 50);  // Move every 50ms
     }
 
-    // Move the enemy left and right
+    /**
+     * Updates the enemy's movement, switching direction at boundaries.
+     */
     private void move() {
         if (movingRight) {
             this.setLinearVelocity(new Vec2(MOVE_SPEED, 0));
@@ -36,11 +47,11 @@ public class Shoot extends Walker {
             this.setLinearVelocity(new Vec2(-MOVE_SPEED, 0));
         }
 
-        // Reverse direction when the enemy reaches the boundary (you can set your own limits here)
-        if (this.getPosition().x > 12) {
+        // Reverse direction when the enemy reaches the boundary
+        if (this.getPosition().x > 10) {
             movingRight = false;
         }
-        if (this.getPosition().x < -12) {
+        if (this.getPosition().x < -10) {
             movingRight = true;
         }
     }

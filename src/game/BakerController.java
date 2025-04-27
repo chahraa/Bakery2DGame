@@ -6,16 +6,25 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 // This class Controls the baker using the keyboard (key listener)
+/**
+ * The BakerController class handles player keyboard input to control the baker's movement.
+ * Supports walking, running, jumping, falling, and flipping directions.
+ */
 public class BakerController implements KeyListener {
-    private static final float WALKING_SPEED = 4.5f; // the walking speed
-    private static final float RUNNING_SPEED = 8.0f; // the running speed
-    private static final float JUMP = 11f; // how much power does he have when he jumps
+    private static final float walk = 4.5f; // the walking speed
+    private static final float run = 8.0f; // the running speed
+    private static final float jump = 11f; // how much power does he have when he jumps
     private final Baker baker;
-    private boolean isRunning = false; // control of the baker when using Shift
-    private boolean isFacingRight = true; // Control of the baker to flip when he turns left and right
-    private final BodyImage right = new BodyImage("data/baker2.png", 5.9f);
-    private final BodyImage left = new BodyImage("data/baker2flipped.png", 5.9f);
-    // both images of baker when switching between left and right
+    private boolean running = false; // control of the baker when using Shift
+    private boolean facingRight = true; // Control of the baker to flip when he turns left and right
+    private final BodyImage right = new BodyImage("data/baker2.png", 4.8f);
+    private final BodyImage left = new BodyImage("data/baker2flipped.png", 4.8f);  // both images of baker when switching between left and right
+
+    /**
+     * Creates a new BakerController for controlling the specified baker.
+     *
+     * @param b The baker character to control.
+     */
     public BakerController(Baker b) {
         this.baker = b;
     }
@@ -29,7 +38,7 @@ public class BakerController implements KeyListener {
         // shift button to run
         switch (code) {
             case KeyEvent.VK_SHIFT:
-                isRunning = true;
+                running = true;
                 break;
                 // left button to go left
             case KeyEvent.VK_LEFT:
@@ -57,7 +66,7 @@ public class BakerController implements KeyListener {
         // control of tge running
         switch (code) {
             case KeyEvent.VK_SHIFT:
-                isRunning = false;
+                running = false;
                 break;
                 // control of switch between left and right
             case KeyEvent.VK_LEFT :
@@ -66,19 +75,30 @@ public class BakerController implements KeyListener {
                 break;
         }
     }
+
+    /**
+     * Moves the baker left or right based on current running or walking speed.
+     *
+     * @param direction Direction of movement
+     */
     // a method to control the speed of tha baker when he walks and runs
     private void moveBaker(int direction) {
-        float speed = isRunning ? RUNNING_SPEED : WALKING_SPEED;
+        float speed = running ? run : walk;
         baker.startWalking(direction * speed);
-        if (direction > 0 && !isFacingRight) {
+        if (direction > 0 && !facingRight) {
             flipBaker(true);
-        } else if (direction < 0 && isFacingRight) {
+        } else if (direction < 0 && facingRight) {
             flipBaker(false);
         }
     }
     // a method to switch between images between left and right
+    /**
+     * Flips the baker's image based on direction.
+     *
+     * @param faceRight True if facing right, false if facing left.
+     */
     private void flipBaker(boolean faceRight) {
-        isFacingRight = faceRight;
+        facingRight = faceRight;
         baker.removeAllImages();
         if (faceRight) {
             baker.addImage(right);
@@ -86,11 +106,15 @@ public class BakerController implements KeyListener {
             baker.addImage(left);
         }
     }
-    
+
+    /**
+     * Makes the baker perform a jump.
+     * Adds a small boost if running and shift button is hit.
+     */
     private void performJump() {
         Vec2 currentVelocity = baker.getLinearVelocity();
-        float boost = isRunning ? 2f : 0f;
-        baker.setLinearVelocity(new Vec2(currentVelocity.x, JUMP + boost));
+        float boost = running ? 2f : 0f;
+        baker.setLinearVelocity(new Vec2(currentVelocity.x, jump + boost));
     }
 
 

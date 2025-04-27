@@ -1,34 +1,44 @@
-// Game.java
+
 package game;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * The Game class manages the main gameplay session.
+ *
+ * It loads levels, controls the view and GUI, handles level transitions,
+ * pause/resume functionality, and restart/quit logic.
+ */
 public class Game {
     private Gamelevels currentLevel;
     private View view;
     private JFrame frame;
-    private int levelNumber = 1;
-    private Timer levelChecker;
-    private boolean isPaused = false;
-
-
+    private int levelnum =1 ;
+    private Timer levelcheck;
+    private boolean paused = false;
+    /**
+     * Creates and starts the first level of the game.
+     */
     public Game() {
-        startLevel(levelNumber);
+        startLevel(levelnum);
     }
 
+    /**
+     * Starts a specified level number, setting up the world, view, buttons, and event listeners.
+     *
+     * @param levelNum The number of the level to start (1-4).
+     */
     public void startLevel(int levelNum) {
+        this.levelnum = levelNum;
         switch (levelNum) {
+
             case 1 -> currentLevel = new Level1(this);
             case 2 -> currentLevel = new Level2(this);
             case 3 -> currentLevel = new Level3(this);
             case 4 -> currentLevel = new Level4(this);
-            default -> {
-                JOptionPane.showMessageDialog(null, "🎉 Congratulations! You've completed all recipes!");
-                System.exit(0);
-                return;
-            }
         }
 
         if (view != null) {
@@ -37,9 +47,9 @@ public class Game {
 
         String backgroundPath = switch (levelNum) {
             case 1 -> "data/background.jpg";
-            case 2 -> "data/background.jpg";
-            case 3 -> "data/background.jpg";
-            case 4 -> "data/background.jpg";
+            case 2 -> "data/background2.png";
+            case 3 -> "data/background3.jpg";
+            case 4 -> "data/background4.jpg";
             default -> "data/background.jpg";
         };
 
@@ -59,79 +69,114 @@ public class Game {
             frame.setResizable(false);
         }
 
+        // Build layout
+        JPanel gameContainer = new JPanel(new BorderLayout());
+
+        // Top panel (buttons) with background image
+        BackgroundPanel buttonPanel = new BackgroundPanel("data/buttonback.png");
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 100, 10));
+
+
+        // Restart Button with Image
+        ImageIcon restartIcon = new ImageIcon(new ImageIcon("data/restart.png").getImage().getScaledInstance(80, 40, Image.SCALE_SMOOTH));
+        JButton restart = new JButton(restartIcon);
+        restart.setFocusPainted(false);
+        restart.setContentAreaFilled(false);
+        restart.setBorderPainted(false);
+        restart.addActionListener(e -> restartLevel());
+
+        // Pause Button with Image
+        ImageIcon pauseIcon = new ImageIcon(new ImageIcon("data/pause.png").getImage().getScaledInstance(80, 40, Image.SCALE_SMOOTH));
+        JButton pause = new JButton(pauseIcon);
+        pause.setFocusPainted(false);
+        pause.setContentAreaFilled(false);
+        pause.setBorderPainted(false);
+
+
+        // Quit Button with Image
+        ImageIcon quitIcon = new ImageIcon(new ImageIcon("data/backmenu.png").getImage().getScaledInstance(80, 40, Image.SCALE_SMOOTH));
+        JButton quit = new JButton(quitIcon);
+        quit.setFocusPainted(false);
+        quit.setContentAreaFilled(false);
+        quit.setBorderPainted(false);
+        quit.addActionListener(e -> quitToMenu());
+
+        pause.addActionListener(e -> {
+            if (!paused) {
+                currentLevel.stop();
+                paused = true;
+                pause.setText("Resume");
+            } else {
+                currentLevel.start();
+                paused = false;
+                pause.setText("Pause");
+            }
+        });
+
+        buttonPanel.add(restart);
+        buttonPanel.add(quit);
+        buttonPanel.add(pause);
+
+
         frame.add(view);
         frame.pack();
         frame.setVisible(true);
 
         currentLevel.start();
 
-        if (levelChecker != null) {
-            levelChecker.stop();
+        if (levelcheck != null) {
+            levelcheck.stop();
         }
 
-        levelChecker = new Timer(1000, new ActionListener() {
+        levelcheck = new Timer(1000, new ActionListener() {
             public void actionPerformed(ActionEvent evt) {
                 if (currentLevel.isCompleted()) {
-                    levelChecker.stop();
+                    levelcheck.stop();
                     nextLevel();
                 }
             }
         });
 
-
-        // Buttons Panel
-        JPanel buttonPanel = new JPanel(null);
-        buttonPanel.setOpaque(false); // transparent panel
-        buttonPanel.setBounds(600, 10, 200, 50); // Adjust for your layout
-
-        JButton restart = new JButton("Restart");
-        restart.setBounds(0, 0, 90, 30);
-        restart.addActionListener(e -> restartLevel());
-
-        JButton quit = new JButton("Quit");
-        quit.setBounds(100, 0, 80, 30);
-        quit.addActionListener(e -> quitToMenu());
-
-        JButton pause = new JButton("Pause");
-        pause.setBounds(200, 0, 90, 30);
-        pause.addActionListener(e -> {
-            if (!isPaused) {
-                currentLevel.stop(); // Pause the world
-                isPaused = true;
-                pause.setText("Resume");
-            } else {
-                currentLevel.start(); // Resume the world
-                isPaused = false;
-                pause.setText("Pause");
-            }
-        });
-
-        buttonPanel.setBounds(490, 11, 300, 35); // wider space for 3 buttons
-
-        // ADD TO VIEW
-        buttonPanel.add(restart);
-        buttonPanel.add(quit);
-        buttonPanel.add(pause);
+        // Add to container
         view.setLayout(null);
-        view.add(buttonPanel);
-        view.revalidate();
-        view.repaint();
+        gameContainer.add(buttonPanel, BorderLayout.NORTH);
+        gameContainer.add(view, BorderLayout.CENTER);
+
+        frame.setContentPane(gameContainer);
+        frame.pack();
+        frame.setVisible(true);
+
+        currentLevel.start();
 
 
-        levelChecker.start();
+        levelcheck.start();
     }
+
+    /**
+     * Loads and starts the next level after the current level is completed.
+     */
 
     public void nextLevel() {
-        levelNumber++;
-        startLevel(levelNumber);
+        levelnum++;
+        if(isGameCompleted()){
+            JOptionPane.showMessageDialog(null, "Congratulations for being a professional Baker !!");
+        }else{
+            startLevel(levelnum); // start next one once previous won
+        }
+
     }
 
+    /**
+     * Restarts the current level, resetting the player and enemies.
+     */
     public void restartLevel() {
-        if (currentLevel != null) {
-            currentLevel.stop(); // stop the current level world
-        }
-        startLevel(levelNumber); // restart the same level
+        if (currentLevel != null) currentLevel.stop();
+        startLevel(levelnum);
     }
+
+    /**
+     * Quits the current game and returns to the main menu screen.
+     */
 
     public void quitToMenu() {
         if (currentLevel != null) {
@@ -141,5 +186,14 @@ public class Game {
             frame.dispose(); // close current frame
         }
         new Menu(); // return to menu screen
+    }
+
+    /**
+     * Checks if the player has completed all the levels (recipes collected).
+     *
+     * @return True if all levels (1 to 4) are completed, false otherwise.
+     */
+    public boolean isGameCompleted() {
+        return levelnum > 4;
     }
 }
