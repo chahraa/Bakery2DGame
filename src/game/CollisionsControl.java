@@ -19,6 +19,7 @@ public class CollisionsControl implements CollisionListener {
     private boolean recipeComplete = false;
     private final int level;
     private final Game game;
+    SoundController sound = new SoundController();
 
     public CollisionsControl(Baker baker, int level,Game game) {
         this.baker = baker;
@@ -38,6 +39,7 @@ public class CollisionsControl implements CollisionListener {
             ingredient.destroy();
 
             if (currentRecipe.complete(collectedIngredients)) {
+                sound.playabit("data/completele.wav");
                 String message = switch (level) {
                     case 1 -> "Yay! You just made Banana Bread!";
                     case 2 -> "Sweet! The Chocolate Cake is complete!";
@@ -53,32 +55,39 @@ public class CollisionsControl implements CollisionListener {
         }
         else if (e.getOtherBody() instanceof Enemy) {
             JOptionPane.showMessageDialog(null, "Game Over! The baker has been defeated by mad carrot!");
+            sound.playabit("data/lost.wav");
             game.restartLevel();
         }
         else if (e.getOtherBody() instanceof BouncingEnemy) {
             JOptionPane.showMessageDialog(null, "You got crushed by a bouncing enemy! Their timing is deadly!");
+            sound.playabit("data/lost.wav");
             game.restartLevel();
         }
         else if (e.getOtherBody() instanceof Shoot) {
-            JOptionPane.showMessageDialog(null, "Game Over! Cheese does not go in this recipe!");
+            JOptionPane.showMessageDialog(null, "Game Over! you were hit by a fly! ");
+            sound.playabit("data/lost.wav");
             game.restartLevel();
         }
 
         else if (e.getOtherBody() instanceof JumpingEnemy) {
             JOptionPane.showMessageDialog(null, "Game Over! A jumping enemy stomped right onto you!");
+            sound.playabit("data/lost.wav");
             System.exit(0);
         }
         else if (e.getOtherBody() instanceof Projectile) {
             JOptionPane.showMessageDialog(null, "Game Over! You were hit by a projectile!");
+            sound.playabit("data/lost.wav");
             game.restartLevel();
         }
 
         else if (e.getOtherBody() instanceof FlyingEnemy) {
             JOptionPane.showMessageDialog(null, "Game Over! A flying enemy knocked you out of the sky!");
+            sound.playabit("data/lost.wav");
             game.restartLevel();
         }
         else if (e.getOtherBody() instanceof TrackingEnemy) {
             JOptionPane.showMessageDialog(null, "Tracked and caught! That enemy never let up!");
+            sound.playabit("data/lost.wav");
             game.restartLevel();
         }
         else if (e.getOtherBody().getName() != null && e.getOtherBody().getName().equals("Knife")) {
@@ -86,6 +95,7 @@ public class CollisionsControl implements CollisionListener {
             baker.decreaseHealth(1);
         }
         else if(e.getOtherBody().getName() != null && e.getOtherBody().getName().equals("jumper")) {
+            sound.playabit("data/collectable.wav");
             baker.jump(22);
         }
     }

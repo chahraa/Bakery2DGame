@@ -16,6 +16,7 @@ once all items collected , the game is won
 * */
 
 import game.Firstwindow;
+import game.SoundController;
 
 import javax.swing.*;
 

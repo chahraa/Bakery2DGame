@@ -7,6 +7,7 @@ import java.awt.*;
 public class Firstwindow extends JFrame {
     private JTextField username;
     private JPasswordField password;
+    SoundController backgroundMusic = new SoundController();
 
     public Firstwindow() {
         setTitle("Login to Start Game");
@@ -43,9 +44,14 @@ public class Firstwindow extends JFrame {
 
         // Buttons
         JPanel buttons = new JPanel();
-        JButton loginButton = new JButton("Sign up");
+        JButton loginButton = new JButton("Start");
         buttons.setBackground(Color.GRAY);
         buttons.add(loginButton);
+
+        JButton quit = new JButton("Quit Game");
+        buttons.setBackground(Color.GRAY);
+        buttons.add(quit);
+
 
         // Add panel to frame
         pane.add(top, BorderLayout.NORTH);
@@ -65,6 +71,12 @@ public class Firstwindow extends JFrame {
             }
         });
 
+        // Action to quit
+        quit.addActionListener(e -> {
+            System.exit(0);
+        });
+
         setVisible(true);
+        backgroundMusic.playSound("data/background.wav", true); // true = loop forever
     }
 }
