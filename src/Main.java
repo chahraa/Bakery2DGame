@@ -15,12 +15,20 @@ once all items collected , the game is won
 
 * */
 
+
 import game.Firstwindow;
 import game.SoundController;
 
 import javax.swing.*;
-
+/**
+ * The Main class launches the bakery game by showing the login window.
+ */
 public class Main {
+    /**
+     * Entry point of the game application.
+     *
+     * @param args Command line arguments (not used).
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new Firstwindow());
     }

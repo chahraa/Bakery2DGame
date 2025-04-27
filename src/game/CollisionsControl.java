@@ -1,4 +1,4 @@
-// CollisionsControl.java
+
 package game;
 
 import city.cs.engine.CollisionEvent;
@@ -11,6 +11,11 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * The CollisionsControl class handles all collision events between the baker and other game objects.
+ * Manages ingredient collection, health loss, recipe completion, and player defeat.
+ */
+
 public class CollisionsControl implements CollisionListener {
     private final Baker baker;
     private final Map<String, Integer> ingredients;
@@ -21,6 +26,13 @@ public class CollisionsControl implements CollisionListener {
     private final Game game;
     SoundController sound = new SoundController();
 
+    /**
+     * Creates a CollisionsControl for the given baker and game level.
+     *
+     * @param baker The player character.
+     * @param level The current game level.
+     * @param game The main Game object to allow level restarts.
+     */
     public CollisionsControl(Baker baker, int level,Game game) {
         this.baker = baker;
         this.level = level;
@@ -30,8 +42,14 @@ public class CollisionsControl implements CollisionListener {
         this.game =game;
     }
 
+    /**
+     * Handles collision logic when the baker interacts with objects like ingredients, enemies, knives, and special platforms.
+     *
+     * @param e The collision event.
+     */
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Ingredients) {
+            sound.playabit("data/collectable.wav");
             Ingredients ingredient = (Ingredients) e.getOtherBody();
             String imagePath = ingredient.getImagePath();
             collectedIngredients.add(imagePath);
@@ -42,9 +60,9 @@ public class CollisionsControl implements CollisionListener {
                 sound.playabit("data/completele.wav");
                 String message = switch (level) {
                     case 1 -> "Yay! You just made Banana Bread!";
-                    case 2 -> "Sweet! The Chocolate Cake is complete!";
-                    case 3 -> "Delicious! Strawberry Pie is ready!";
-                    case 4 -> "Well done! Apple Crumble is served!";
+                    case 2 -> "Sweet! your cookie recipe is complete!";
+                    case 3 -> "Delicious! blueberry muffin is ready!";
+                    case 4 -> "Well done! a cannelle is served!";
                     default -> "Recipe complete!";
                 };
                 JOptionPane.showMessageDialog(null, message);
@@ -54,7 +72,7 @@ public class CollisionsControl implements CollisionListener {
             }
         }
         else if (e.getOtherBody() instanceof Enemy) {
-            JOptionPane.showMessageDialog(null, "Game Over! The baker has been defeated by mad carrot!");
+            JOptionPane.showMessageDialog(null, "Game Over! The baker has been defeated an ingredient guard");
             sound.playabit("data/lost.wav");
             game.restartLevel();
         }
@@ -75,13 +93,13 @@ public class CollisionsControl implements CollisionListener {
             System.exit(0);
         }
         else if (e.getOtherBody() instanceof Projectile) {
-            JOptionPane.showMessageDialog(null, "Game Over! You were hit by a projectile!");
+            JOptionPane.showMessageDialog(null, "Game Over! You were hit by a fire ball!");
             sound.playabit("data/lost.wav");
             game.restartLevel();
         }
 
         else if (e.getOtherBody() instanceof FlyingEnemy) {
-            JOptionPane.showMessageDialog(null, "Game Over! A flying enemy knocked you out of the sky!");
+            JOptionPane.showMessageDialog(null, "Game Over! You got caught!");
             sound.playabit("data/lost.wav");
             game.restartLevel();
         }
@@ -100,6 +118,8 @@ public class CollisionsControl implements CollisionListener {
         }
     }
 
+
+
     public Map<String, Integer> getIngredientProgress() {
         return ingredients;
     }
@@ -107,5 +127,6 @@ public class CollisionsControl implements CollisionListener {
     public boolean isRecipeComplete() {
         return recipeComplete;
     }
+
 }
 
